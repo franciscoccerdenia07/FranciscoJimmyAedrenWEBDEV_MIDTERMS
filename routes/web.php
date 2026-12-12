@@ -29,8 +29,10 @@ Route::prefix('CDLWebDevFINALS')->group(function(){
     Route::post('/delete/user/{id}',[TrashController::class,'deleteUser'])->name('users.permDeleteUser');
     Route::post('/restore/blog/{id}',[TrashController::class,'restoreBlog'])->name('blogs.restoreBlog');
     Route::post('/delete/blog/{id}',[TrashController::class,'deleteBlog'])->name('blogs.permDeleteBlog');
-    Route::get('/users/create', [MyUserController::class, 'addedit']) ->name('myusers.adduser');
+    Route::get('/users/create', [MyUserController::class, 'add']) ->name('myusers.adduser');
     route::post('/users/create', [MyUserController::class, 'submit']) ->name('myusers.submituser');
+    route::get('/users/{user}/edit', [MyUserController::class, 'edit']) ->name('myusers.edituser');
+    Route::put('users/{user}', [MyUserController::class, 'update']) ->name('myusers.updateuser');
 });
 
 

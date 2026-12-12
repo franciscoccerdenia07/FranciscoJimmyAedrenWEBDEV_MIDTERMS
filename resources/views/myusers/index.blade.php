@@ -27,6 +27,7 @@
                 <th scope="col">Name</th>
                     <th scope="col">Email</th>
                     <th scope="col">Blogs</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -35,6 +36,7 @@
                         <td>{{$user-> first_name }} {{$user-> last_name }}</td>
                         <td>{{$user-> email}}</td>
                         <td><span class="badge text-bg-primary">{{ $user->blogs->count()}} posts</span></td>
+                        <td><a href="{{ route('myusers.edituser', $user) }}" class="btn btn-sm btn-outline-dark">Edit</a></td>
                     </tr>
                 @empty
                     <tr><td>No users yet.</td></tr>
