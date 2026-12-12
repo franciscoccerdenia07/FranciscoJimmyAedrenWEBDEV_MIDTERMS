@@ -6,7 +6,7 @@ Updates and outline of each screen, comments, etc.
 
 Display all **active** users + **search** , **filtering**, **adding**, **editing** **deleting** user records
 
-- [ ]Add a new user
+- [ ] Add a new user
 
 - [ ]Search users by name or email
 
