@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Http\Requests\UserRequest;
 
+use App\Models\User;
+use App\Models\Blog;
+
 class TrashController extends Controller
 {
 //     public function getTrash(){
@@ -24,19 +27,22 @@ class TrashController extends Controller
     }
 
     public function restoreUser($id){
-        $user=User::find($id);
-        $user->deleted_at=null;
-        $user->save();
-
+        $user=User::find($id); //find basically SELECT * FROM table where id=whatever 
+        $user->deleted_at=null; //set its deleted_at column to null 
+        $user->save(); //basically update , overall update in table where id is this and set its deleted_at column to not null 
         return redirect()->route('trash.index');
     }
 
-    public function deleteUser($id)
-    {
-        $user = User::find($id);
+    public function deleteUser($id){
+        $user=User::find($id);
         $user->delete();
-
-        return redirect()->back();
+        return redirect()->route('trash.index');
     }
 }
+
+
+
+
+
+
 
