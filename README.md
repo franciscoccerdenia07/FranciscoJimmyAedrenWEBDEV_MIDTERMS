@@ -8,126 +8,126 @@ Display all **active** users + **search** , **filtering**, **adding**, **editing
 
 - [ ] Add a new user
 
-- [ ]Search users by name or email
+- [ ] Search users by name or email
 
-- [ ]Filter users by status
+- [ ] Filter users by status
 
-- [ ]Reset search and filters
+- [ ] Reset search and filters
 
-- [ ]View users and their blog counts
+- [ ] View users and their blog counts
 
-- [ ]Edit existing user information
+- [ ] Edit existing user information
 
-- [ ]Delete a user and move it to Trash
+- [ ] Delete a user and move it to Trash
 
-- [ ]Navigation redirect
+- [ ] Navigation redirect
 
 ## 1.2 Add and Edit User
 
 Form for creating new users and updating existing user info
 
-- [ ]Enter the user's name
+- [ ] Enter the user's name
 
-- [ ]Enter a valid and unique email address
+- [ ] Enter a valid and unique email address
 
-- [ ]Select an optional user status
+- [ ] Select an optional user status
 
-- [ ]Display validation error messages
+- [ ] Display validation error messages
 
-- [ ]Save new user information
+- [ ] Save new user information
 
-- [ ]Update existing user information
+- [ ] Update existing user information
 
-- [ ]Cancel and return to the Users List
+- [ ] Cancel and return to the Users List
 
 ## 1.3 Blogs List
 
 Display published blogs in card format + (titles, descriptions, categories, authors, dates)
 
-- [ ]Create a new blog
+- [ ] Create a new blog
 
-- [ ]Search blogs by title
+- [ ] Search blogs by title
 
-- [ ]Filter blogs by author
+- [ ] Filter blogs by author
 
-- [ ]Filter blogs by category
+- [ ] Filter blogs by category
 
-- [ ]View blog details
+- [ ] View blog details
 
-- [ ]Edit existing blogs
+- [ ] Edit existing blogs
 
-- [ ]Delete blogs and move them to Trash
+- [ ] Delete blogs and move them to Trash
 
-- [ ]Navigation redirect
+- [ ] Navigation redirect
 
 ## 1.4 Create and Edit Blog
 
 Form for creating blog posts and modifying existing ones
 
-- [ ]Select a blog author
+- [ ] Select a blog author
 
-- [ ]Select an optional category
+- [ ] Select an optional category
 
-- [ ]Enter a blog title
+- [ ] Enter a blog title
 
-- [ ]Enter an optional description
+- [ ] Enter an optional description
 
-- [ ]Select applicable tags
+- [ ] Select applicable tags
 
-- [ ]Format content using the rich text editor
+- [ ] Format content using the rich text editor
 
-- [ ]Publish a new blog
+- [ ] Publish a new blog
 
-- [ ]Save changes to an existing blog
+- [ ] Save changes to an existing blog
 
 ## 1.5 Blog Detail and Comments
 
 Display blog content + **viewing** and **submitting** comments
 
-- [ ]View the complete blog title and content
+- [ ] View the complete blog title and content
 
-- [ ]View the author, category, tags, and publication date
+- [ ] View the author, category, tags, and publication date
 
-- [ ]View existing comments
+- [ ] View existing comments
 
-- [ ]Delete an existing comment
+- [ ] Delete an existing comment
 
-- [ ]Select a user under Comment As
+- [ ] Select a user under Comment As
 
-- [ ]Enter a comment
+- [ ] Enter a comment
 
-- [ ]Submit a new comment
+- [ ] Submit a new comment
 
 ## 1.6 Delete Confirmation Dialog
 
 Display confirmation dialog before deleting records (**soft deletion**)
 
-- [ ]Display the appropriate deletion confirmation message
+- [ ] Display the appropriate deletion confirmation message
 
-- [ ]Review the item being deleted
+- [ ] Review the item being deleted
 
-- [ ]Cancel the deletion process
+- [ ] Cancel the deletion process
 
-- [ ]Confirm deletion
+- [ ] Confirm deletion
 
-- [ ]Confirm permanent deletion when managing Trash items
+- [ ] Confirm permanent deletion when managing Trash items
 
 ## 1.7 Trash
 
 Display deleted users and blogs, allowing administrators to restore records or permanently remove them.
 
-- [ ]View deleted users
+- [ ] View deleted users
 
-- [ ]View deleted blogs
+- [ ] View deleted blogs
 
-- [ ]View deletion timestamps
+- [ ] View deletion timestamps
 
-- [ ]Restore deleted users
+- [ ] Restore deleted users
 
-- [ ]Restore deleted blogs
+- [ ] Restore deleted blogs
 
-- [ ]Permanently delete user
+- [ ] Permanently delete user
 
-- [ ]Permanently delete blogs
+- [ ] Permanently delete blogs
 
 - [ ]Navigation
