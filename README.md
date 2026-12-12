@@ -3,6 +3,8 @@ Web Development Finals Project Rep
 
 Updates and outline of each screen, comments, etc.
 
+Use Route Prefix Group **"CDLWebDevFINALS"** surname initials
+
 ## 1.1 Users List
 
 Display all **active** users + **search** , **filtering**, **adding**, **editing** **deleting** user records
