@@ -23,10 +23,11 @@ class TrashController extends Controller
         Log::info('====USER TRASH====');
         $usertrash=User::whereNotNull('deleted_at')->get();
         $blogtrash=Blog::whereNotNull('deleted_at')->get();
-        return view('trash.index',compact('usertrash','blogtrash'));
+        return view('trash.trash',compact('usertrash','blogtrash'));
     }
 
     public function restoreUser($id){
+        Log::info('====USER RESTORED====');
         $user=User::find($id); //find basically SELECT * FROM table where id=whatever 
         $user->deleted_at=null; //set its deleted_at column to null 
         $user->save(); //basically update , overall update in table where id is this and set its deleted_at column to not null 
@@ -34,6 +35,7 @@ class TrashController extends Controller
     }
 
     public function deleteUser($id){
+        Log::info('====USER DELETED PERMANANTLY====');
         $user=User::find($id);
         $user->delete();
         return redirect()->route('trash.index');

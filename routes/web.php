@@ -24,7 +24,11 @@ Route::prefix('Cerdenia_FINALS')->group(function(){
 
 //ETOOOO
 Route::prefix('CDLWebDevFINALS')->group(function(){
-    Route::get('trash', [TrashController::class, 'getTrash'])->name('trash.trash');
+    Route::get('/trash',[TrashController::class,'index'])->name('trash.index');
+    Route::post('/restore/user/{id}',[TrashController::class, 'restoreUser'])->name('users.restoreUser');
+    Route::post('/delete/user/{id}',[TrashController::class,'deleteUser'])->name('users.permDeleteUser');
+    Route::post('/restore/blog/{id}',[TrashController::class,'restoreBlog'])->name('blogs.restoreBlog');
+    Route::post('/delete/blog/{id}',[TrashController::class,'deleteBlog'])->name('blogs.permDeleteBlog');
 });
 
 
