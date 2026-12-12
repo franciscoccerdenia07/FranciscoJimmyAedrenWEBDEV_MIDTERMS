@@ -1,0 +1,163 @@
+<?php
+//To Change Port
+//php artisan serve --port 8001
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CalculateController;
+use App\Http\Controllers\PagesController;
+use App\Http\Controllers\UserController;
+
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\MyUserController;
+
+//ETOO
+use App\Http\Controllers\TrashController;
+
+
+Route::prefix('Cerdenia_FINALS')->group(function(){ 
+    Route::get('users',[MyUserController::class, 'index'])->name('myusers.index');
+    Route::post('users',[MyUserController::class, 'store'])->name('myusers.store');
+
+    Route::get('blogs',[BlogController::class, 'index'])->name('blogs.index');
+    Route::get('blogs/create',[BlogController::class, 'create'])->name('blogs.create');
+    Route::post('blogs',[BlogController::class, 'store'])->name('blogs.store');
+});
+
+//ETOOOO
+Route::prefix('CDLWebDevFINALS')->group(function(){
+    Route::get('trash', [TrashController::class, 'getTrash'])->name('trash.trash');
+});
+
+
+
+//create.blade.php
+Route::get('/', [PagesController::class, 'create'])->name('create');
+
+//form.blade
+Route::get('/form', [PagesController::class, 'form'])->name('form');
+
+//admin.blade.php
+Route::get('/admin', [PagesController::class, 'admin'])->name('samplePage');
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Route::get('/sample', [PagesController::class, 'sample']);
+
+
+//-------------------------------------
+//Route::get('/{id}', [UserController::class, 'user']);
+//Route is provided by LARAVEL, not PHP
+
+//ROUTE GROUP-=-=--=-=-=-=-=-=
+Route::group(['prefix'=>'user'],function(){
+Route::get('user/edit/{name}/{id}', [UserController::class, 'editNameId']);
+Route::get('/edit/{id}', [UserController::class, 'edit']);
+Route::get('/add', [UserController::class, 'addUserView']);
+Route::post('/add', [UserController::class, 'addUser'])->name('user.submit');
+//---------------------
+});
+
+Route::get('users',[UserController::class, 'usersView'])->name('users.list');
+
+Route::get('/back', [UserController::class, 'back']);
+
+//get is a method type / 
+
+//Naming Alias
+//It's not good practice to use hardcoded (user/edit/...), instead call the name
+//If you go to browser and F12, it's not a hundred lines,
+//fall back : running page when url user calls DOES NOT EXIST
+Route::fallback(function(){
+    return "<img src='/hakir.jpeg' alt='hackerman'>
+    <h1>YOU HAVE BEEN HACKED : Fallback Route</h1>
+    ";
+
+});
+
+
+/*Route::fallback(function(){
+return redirect()->route('samplePage');//inside rout() we will call an ALIAS
+
+//return -> return to whoever called us
+
+});
+// ALIAS -> what we call instead of in case of changing links
+/*Auth::routes();
+*/
+
+
+/*
+Route::get('/field', function(){
+    return view('field');
+
+
+});
+*/
+Route::get('field',[CalculateController::class,'index']);//here in brackets which controller we will call
+//Intelephense helps us input
+//Why 'index' it means retreival or return view by practice, INDEX IS FOR LOADING THE PAGE
+Route::post('field', [CalculateController::class,'compute'])->name('compute.submit');//will not error with GET since different REQUEST TIME, and have same URI still
+//we create COMPUTE
+//ALIAS is compute.submit
+
+
+Route::get('/logs', [PagesController::class, 'logs'])->name('logs');
+
+
+
+
+
+Route::get('/admin',function(){
+    return "Admin Page";
+});
+
+Route::get('/about',function(){
+    return view('about');
+});
+
+
+Route::get('/contact',function(){
+    return view('contact');
+});
+
+Route::get('/useror/{id}',function($id){
+    return $id;
+});
+
+Route::get('/user/edit/{id}',function($id){
+    return "Editing User:".$id;
+});
+
+Route::get('/user/edit/{id}/{name}',function($id,$name){
+    return $id.$name;
+});
+
+
+Route::prefix('usher')->group(function(){
+    Route::get('/edit/{id}',function(){});
+        Route::get('/edit/{name}/{id}',function($name,$id){
+            return $name.$id;
+        });
+
+});
+
+Route::get('user/edit/{id}', function(){})->name('userEdit');
+
+#<a href="/admin">Admin</a>
+#11 idk
+Route::fallback(function(){
+    return "Page not found";
+});
+
+Route::get('/',function(){
+    return view('home');
+});
+Route::prefix('admin')->group(function(){
+   Route::get('/dashboard',function(){}); 
+ Route::get('/users',function(){}); 
+
+});
+
+
+
+
+
