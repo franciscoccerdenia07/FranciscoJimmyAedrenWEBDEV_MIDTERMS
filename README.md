@@ -1,4 +1,4 @@
-# FranciscoJimmyAedrenWEBDEV
+# Blog Post Web Page : FranciscoJimmyAedrenWEBDEV
 Web Development Midterm Project Rep  
 
 Updates and outline of each screen, comments, etc.
