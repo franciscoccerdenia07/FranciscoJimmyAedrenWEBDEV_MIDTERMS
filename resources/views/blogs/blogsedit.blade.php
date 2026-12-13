@@ -3,8 +3,9 @@
 
 @section('content')
 <div class="container">
-    <form action="{{route('blogs.updateBlog',$blog->id)}}" method="POST" class="shadow-lg p-4">
-     @csrf  
+    <form action="{{route('blogs.blogsedit',$blog->id)}}" method="POST" class="shadow-lg p-4">
+     @csrf 
+    @method('PUT') 
         <div class="mb-3">
             <label for="user_id" class="form-label">Author</label>
             <select id="user_id" name="user_id" class="form-select"> 
