@@ -12,12 +12,6 @@ use App\Models\Blog;
 
 class TrashController extends Controller
 {
-//     public function getTrash(){
-//         Log::info('======TRASH PAGE======');
-//         $usertrash=DB::table('trash_user')->get();
-//         $blogtrash=DB::table('trash_blog')->get();
-//         return view('trash.trash', compact('usertrash','blogtrash'));
-//    } MY INITIAL PLAN na transfer sa trash tables then reinsert
 
     public function index(){
         Log::info('====USER TRASH====');
@@ -38,6 +32,26 @@ class TrashController extends Controller
         Log::info('====USER DELETED PERMANANTLY====');
         $user=User::find($id);
         $user->delete();
+        return redirect()->route('trash.index');
+    }
+
+
+
+
+    public function restoreBlog($id){
+        Log::info('====BLOG RESTORED===='); //fetch dito ung id na pinass s
+        $blog=Blog::find($id);
+        $blog->deleted_at=null;
+        $blog->save();
+        return redirect()->route('trash.index');
+    }
+
+
+
+    public function deleteBlog($id){
+        Log::info('====BLOG DELETED PERMANENTLY====');
+        $blog=Blog::find($id);
+        $blog->delete();
         return redirect()->route('trash.index');
     }
 }

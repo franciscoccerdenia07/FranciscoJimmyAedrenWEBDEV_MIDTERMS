@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 use App\Models\Blog;
 use App\Models\User;
-
+use App\Models\Tags;
+use App\Models\Category;
 class BlogController extends Controller{
     public function index(){
         Log::info('======BLOG LIST PAGE======');
@@ -15,14 +16,16 @@ class BlogController extends Controller{
         return view('blogs.index', compact('blogs'));
     }
 
-    public function create(){
+    public function create(){//BEFORE CREATING BLOG
         Log::info('======BLOG CREATE PAGE======');
         $users = User::get();
-        return view('blogs.create', compact('users'));
+        $tags=Tags::get();
+        $category=Category::get();
+        return view('blogs.create', compact('users','tags','category'));
     }
-    public function store(Request $request){
+    public function store(Request $request){ //AFTERCREATING NEW BLOG
         Log::info("Created a blog");
-        DB::table('blogs')->insert([
+        $blog_id=DB::table('blogs')->insertGetId([ // gets id of the new created blog
             'user_id'=> $request->input('user_id'),
             'title'=> $request->input('title'),
             'description'=> $request->input('description'),
@@ -30,8 +33,52 @@ class BlogController extends Controller{
             'created_at'=>date('Y-m-d H:i:s'),
             'updated_at'=>date('Y-m-d H:i:s')
         ]);
+        Log::info("Inserted values to blog table");
 
-        Log::info('=====END=====');
+        foreach($request->input('tags',[]) as $tag_id){ //loops through the array tags selected and insert, as well as the new blog id
+            DB::table('blog_tag')->insert([
+                'blog_id'=>$blog_id,
+                'tag_id'=>$tag_id
+            ]);
+        }
+        Log::info('=====Done creating blog=====');
         return redirect()->route('blogs.index');
-    }
+        
+        }
+    
+
+
+        public function editBlog($id){
+            Log::info('======EDIT BLOG======');
+            $users = User::get();
+            $tags=Tags::get();
+            $category=Category::get();
+            $blog=Blog::find($id);
+        return view('blogs.blogsEdit',compact('blog','users','tags','category'));
+          
+        }
+
+        public function updateBlog(Request $request, $id){
+                DB::table('blogs')->where('id', $id)->update([
+                'user_id' => $request->input('user_id'),
+                'category_id' => $request->input('category'),
+                'title' => $request->input('title'),
+                'description' => $request->input('description'),
+                'body' => $request->input('body'),
+                'updated_at' => date('Y-m-d H:i:s')
+            ]);
+            
+               DB::table('blog_tag')->where('blog_id', $id)->delete();
+
+            foreach($request->input('tags',[]) as $tag_id){
+                DB::table('blog_tag')->insert([
+                    'blog_id'=>$id,
+                    'tag_id'=>$tag_id
+                ]);
+            }
+            Log::info("====EDITED/UPDATED BLOG====");
+            return redirect()->route('blogs.index');
+        }
+
+    
 }
