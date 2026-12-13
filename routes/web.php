@@ -36,6 +36,7 @@ Route::prefix('CDLWebDevFINALS')->group(function(){
     route::post('/users/create', [MyUserController::class, 'submit']) ->name('myusers.submituser');
     route::get('/users/{user}/edit', [MyUserController::class, 'edit']) ->name('myusers.edituser');
     Route::put('users/{user}', [MyUserController::class, 'update']) ->name('myusers.updateuser');
+    Route::get('/blogs/{blog}', [BlogController::class, 'details']) ->name ('blogs.details');
 });
 
 

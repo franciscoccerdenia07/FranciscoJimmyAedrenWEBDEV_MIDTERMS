@@ -16,7 +16,7 @@ class Blog extends Model{
     }
 
     public function tags(){
-            return $this->hasMany(Tags::class);
+            return $this->belongsToMany(Tags::class, 'blog_tag');
         }
     public function category(){
             return $this->belongsTo(Category::class);

@@ -8,6 +8,6 @@ class Tags extends Model
 {
     protected $table="tags";
     public function blogs(){
-            return $this->belongsToMany(Blog::class);
+            return $this->belongsToMany(Blog::class, 'blog_tag');
         }
 }

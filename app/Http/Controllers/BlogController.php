@@ -80,5 +80,9 @@ class BlogController extends Controller{
             return redirect()->route('blogs.index');
         }
 
+        public function details(Blog $blog) {
+            $blog -> load(['tags', 'user']);
+            return view('blogs.details', compact('blog'));
+        }
     
 }
