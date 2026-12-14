@@ -5,9 +5,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CalculateController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\UserController;
-
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\MyUserController;
+use App\Http\Controllers\UsersController;
+use App\Http\Controllers\BlogsController;
 
 //ETOO
 use App\Http\Controllers\TrashController;
@@ -29,15 +30,23 @@ Route::prefix('CDLWebDevFINALS')->group(function(){
     Route::post('/delete/user/{id}',[TrashController::class,'deleteUser'])->name('users.permDeleteUser');
     Route::post('/restore/blog/{id}',[TrashController::class,'restoreBlog'])->name('blogs.restoreBlog');
     Route::post('/delete/blog/{id}',[TrashController::class,'deleteBlog'])->name('blogs.permDeleteBlog');
-<<<<<<< Updated upstream
+
     Route::get('/users/create', [MyUserController::class, 'add']) ->name('myusers.adduser');
     route::post('/users/create', [MyUserController::class, 'submit']) ->name('myusers.submituser');
     route::get('/users/{user}/edit', [MyUserController::class, 'edit']) ->name('myusers.edituser');
     Route::put('users/{user}', [MyUserController::class, 'update']) ->name('myusers.updateuser');
-=======
 
+    // 1.1 Users List & Delete
+    Route::get('/users', [App\Http\Controllers\UsersController::class, 'index'])->name('users.index');
+    Route::delete('/users/{id}', [App\Http\Controllers\UsersController::class, 'destroy'])->name('users.destroy');
 
->>>>>>> Stashed changes
+    // 1.3 Blogs List & Delete
+    Route::get('/blogs', [BlogsController::class, 'index'])->name('cdl.blogs.index');
+    Route::get('/blogs/cards', [App\Http\Controllers\BlogsController::class, 'index'])->name('blogs.blogscards');
+    Route::delete('/blogs/{id}', [App\Http\Controllers\BlogsController::class, 'destroy'])->name('blogs.destroy');
+
+    Route::get('/blogs/{id}/edit', fn ($id) => "Edit blog #{$id}")->name('blogs.blogsedit');
+    Route::get('/blogs/{id}', fn ($id) => "Blog detail #{$id}")->name('blogs.show');
 });
 
 
