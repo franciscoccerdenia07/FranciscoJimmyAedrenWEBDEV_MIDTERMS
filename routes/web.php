@@ -14,7 +14,7 @@ use App\Http\Controllers\BlogsController;
 use App\Http\Controllers\TrashController;
 use App\Models\Blog;
 
-Route::prefix('Cerdenia_FINALS')->group(function(){ 
+/*Route::prefix('Cerdenia_FINALS')->group(function(){ 
     Route::get('users',[MyUserController::class, 'index'])->name('myusers.index');
     Route::post('users',[MyUserController::class, 'store'])->name('myusers.store');
 
@@ -24,7 +24,7 @@ Route::prefix('Cerdenia_FINALS')->group(function(){
     Route::get('blogs/{blog}/edit', [BlogController::class,'editBlog'])->name('blogs.blogsedit');
     Route::put('blogs/{blog}/edit', [BlogController::class,'updateBlog'])->name('blogs.blogsupdate');
 });
-
+*/
 //ETOOOO
 Route::prefix('CDLWebDevFINALS')->group(function () {
     // Trash routes
@@ -45,11 +45,18 @@ Route::prefix('CDLWebDevFINALS')->group(function () {
     // 1.3 Blogs List, Cards, Details, Comment & Delete
     Route::get('/blogs', [BlogsController::class, 'index'])->name('cdl.blogs.index');
     Route::get('/blogs/cards', [App\Http\Controllers\BlogsController::class, 'index'])->name('blogs.blogscards');
-    Route::get('/blogs/{id}/edit', fn ($id) => "Edit blog #{$id}")->name('blogs.blogsedit');
+ 
+    Route::get('blogs/blogscreate',[BlogController::class, 'create'])->name('blogs.blogscreate');
+    Route::post('/blogs', [BlogController::class, 'store'])->name('blogs.store');
+
+    Route::post('/blogs/{blog}', [BlogController::class, 'comment'])->name('blogs.comment');    
     Route::get('/blogs/{blog}', [BlogController::class, 'details'])->name('blogs.details');
+
     Route::get('/blogs/{id}', fn ($id) => "Blog detail #{$id}")->name('blogs.show');
-    Route::post('/blogs/{blog}', [BlogController::class, 'comment'])->name('blogs.comment');
     Route::delete('/blogs/{id}', [App\Http\Controllers\BlogsController::class, 'destroy'])->name('blogs.destroy');
+
+    Route::get('/blogs/blogsedit/{id}', [BlogController::class, 'editBlog'])->name('blogs.blogsedit');
+    Route::put('/blogs/{blog}/edit', [BlogController::class, 'updateBlog'])->name('blogs.blogsupdate');
 });
 
 

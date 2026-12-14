@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="container">
-    <form action="{{route('blogs.blogsedit',$blog->id)}}" method="POST" class="shadow-lg p-4">
+    <form action="{{route('blogs.blogsupdate',$blog->id)}}" method="POST" class="shadow-lg p-4">
      @csrf 
     @method('PUT') 
         <div class="mb-3">
@@ -51,13 +51,28 @@
 
 
         <div class="mb-3">
-             <label for="body" class="form-label">BODY</label>
-            <textarea id="body" name="body" class="form-control">{{$blog->body}}</textarea>
+            <label for="body" class="form-label">BODY</label>
+            <textarea id="body" name="body" class="form-control">{{old('body',$blog->body) }}</textarea>
         </div>
 
         <button type="submit" class="btn btn-dark">Update blog</button>
     </form>
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        $('#body').summernote({
+            placeholder: 'Write blog body here...',
+            height:200,
+            toolbar:[
+                ['style', ['bold', 'italic', 'underline', 'strikethrough']],
+                ['misc', ['undo', 'redo']]
+            ]
+        });
+    });
+</script>
+@endpush
 @endsection
 
 

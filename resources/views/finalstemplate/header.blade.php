@@ -19,11 +19,11 @@
         </li>
 
         <li class="nav-item">
-        <a class="nav-link" href="{{ route('blogs.create')}}">New blog</a>
+        <a class="nav-link" href="{{ route('blogs.blogscreate')}}">New blog</a>
         </li>
 
         <li class="nav-item">
-        <a class="nav-link" href="{{ route('trash.trash')}}">Trash</a>
+        <a class="nav-link" href="{{ route('trash.index')}}">Trash</a>
         </li>
       </ul>
     </div>

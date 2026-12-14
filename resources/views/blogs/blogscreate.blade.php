@@ -52,13 +52,31 @@
 
 
         <div class="mb-3">
-             <label for="body" class="form-label">BODY</label>
-            <textarea id="body" name="body" class="form-control"placeholder="Write content here.."></textarea>
+            <label for="body" class="form-label">BODY</label>
+            <textarea id="body" name="body" class="form-control"></textarea>
         </div>
+
 
         <button type="submit" class="btn btn-dark"> Publish blog</button>
     </form>
 </div>
+
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        $('#body').summernote({
+            placeholder: 'Write blog body here...',
+            height:200,
+            toolbar:[
+                ['style', ['bold', 'italic', 'underline', 'strikethrough']],
+                ['misc', ['undo', 'redo']]
+            ]
+        });
+    });
+</script>
+@endpush
+
 @endsection
 
 

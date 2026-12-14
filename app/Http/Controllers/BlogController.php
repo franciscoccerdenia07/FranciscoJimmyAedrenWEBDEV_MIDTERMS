@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 use App\Models\Blog;
 use App\Models\User;
-use App\Models\Tags;
+use App\Models\Tag;
 use App\Models\Category;
 use App\Models\Comment;
 
@@ -46,14 +46,15 @@ class BlogController extends Controller{
     public function create(){//BEFORE CREATING BLOG
         Log::info('======BLOG CREATE PAGE======');
         $users = User::whereNull('deleted_at')->get();
-        $tags=Tags::get();
+        $tags=Tag::get();
         $category=Category::get();
-        return view('blogs.create', compact('users','tags','category'));
+        return view('blogs.blogscreate', compact('users','tags','category'));
     }
     public function store(Request $request){ //AFTERCREATING NEW BLOG
         Log::info("Created a blog");
         $blog_id=DB::table('blogs')->insertGetId([ // gets id of the new created blog
             'user_id'=> $request->input('user_id'),
+            'category_id'=> $request->input('category'),
             'title'=> $request->input('title'),
             'description'=> $request->input('description'),
             'body'=> $request->input('body'),
@@ -78,10 +79,10 @@ class BlogController extends Controller{
         public function editBlog($id){
             Log::info('======EDIT BLOG======');
             $users = User::whereNull('deleted_at')->get();
-            $tags=Tags::get();
+            $tags=Tag::get();
             $category=Category::get();
             $blog=Blog::whereNull('deleted_at')->find($id);
-        return view('blogs.blogsEdit',compact('blog','users','tags','category'));
+        return view('blogs.blogsedit',compact('blog','users','tags','category'));
           
         }
 
@@ -126,7 +127,7 @@ class BlogController extends Controller{
 
 
        public function destroy($id){
-        $blog = Blog::find($id);
+        $blog = Blog::whereNull('deleted_at')->find($id);
         $blog->deleted_at = now();
         $blog->save();
         return redirect()->route('blogs.index')->with('success', 'Blog moved to trash');

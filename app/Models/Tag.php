@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Blog;
-class Tags extends Model
+class Tag extends Model
 {
     protected $table="tags";
     public function blogs(){
