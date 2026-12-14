@@ -11,11 +11,11 @@
        <ul class="navbar-nav">
        
        <li class="nav-item">
-        <a class="nav-link" href="{{route('myusers.index')}}">Users</a>
+        <a class="nav-link" href="{{route('users.index')}}">Users</a>
         </li>
 
         <li class="nav-item">
-        <a class="nav-link" href="{{route('blogs.index')}}">Blogs</a>
+        <a class="nav-link" href="{{route('cdl.blogs.index')}}">Blogs</a>
         </li>
 
         <li class="nav-item">

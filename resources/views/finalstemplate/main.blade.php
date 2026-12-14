@@ -9,7 +9,7 @@
      @yield('css')
 </head>
 <body>
-    @include('template.header')
+    @include('finalstemplate.header')
     <div class="my-3">
         <h1 class="mb-3 container">@yield('title')</h1>
         @yield('content')

@@ -44,23 +44,23 @@ Route::prefix('CDLWebDevFINALS')->group(function () {
 
 // 1.3 Blogs List, Cards, Create, Edit, Details, Comment & Delete
 
-Route::get('/blogs', [BlogController::class, 'index'])->name('cdl.blogs.index');
-Route::get('/blogs/cards', [BlogController::class, 'index'])->name('blogs.blogscards');
+    Route::get('/blogs', [BlogController::class, 'index'])->name('cdl.blogs.index');
+    Route::get('/blogs/cards', [BlogController::class, 'index'])->name('blogs.blogscards');
 
 
-Route::get('/blogs/blogscreate', [BlogController::class, 'create'])->name('blogs.blogscreate');
-Route::post('/blogs', [BlogController::class, 'store'])->name('blogs.store');
+    Route::get('/blogs/blogscreate', [BlogController::class, 'create'])->name('blogs.blogscreate');
+    Route::post('/blogs', [BlogController::class, 'store'])->name('blogs.store');
 
-Route::get('/blogs/blogsedit/{id}', [BlogController::class, 'editBlog'])->name('blogs.blogsedit');
-Route::put('/blogs/{blog}/edit', [BlogController::class, 'updateBlog'])->name('blogs.blogsupdate');
+    Route::get('/blogs/blogsedit/{id}', [BlogController::class, 'editBlog'])->name('blogs.blogsedit');
+    Route::put('/blogs/{blog}/edit', [BlogController::class, 'updateBlog'])->name('blogs.blogsupdate');
 
-Route::get('/blogs/{blog}', [BlogController::class, 'details'])->name('blogs.details');
-Route::post('/blogs/{blog}', [BlogController::class, 'comment'])->name('blogs.comment');
+    Route::get('/blogs/{blog}', [BlogController::class, 'details'])->name('blogs.details');
+    Route::post('/blogs/{blog}', [BlogController::class, 'comment'])->name('blogs.comment');
 
-Route::delete('/blogs/{id}', [BlogController::class, 'destroy'])->name('blogs.destroy');
+    Route::delete('/blogs/{id}', [BlogController::class, 'destroy'])->name('blogs.destroy');
 
 });
-
+/*
 //create.blade.php
 Route::get('/', [PagesController::class, 'create'])->name('create');
 
@@ -124,6 +124,8 @@ Route::get('/field', function(){
 
 });
 */
+
+/*
 Route::get('field',[CalculateController::class,'index']);//here in brackets which controller we will call
 //Intelephense helps us input
 //Why 'index' it means retreival or return view by practice, INDEX IS FOR LOADING THE PAGE
@@ -189,7 +191,7 @@ Route::prefix('admin')->group(function(){
 
 });
 
-
+*/
 
 
 

@@ -11,7 +11,7 @@
     @endif
 
     <div class="d-flex justify-content-end mb-3">
-        <a href="{{ route('blogs.create') }}" class="btn btn-dark">New blog</a>
+        <a href="{{ route('blogs.blogscreate') }}" class="btn btn-dark">New blog</a>
     </div>
 
     <form method="GET" action="{{ route('cdl.blogs.index') }}" class="row g-2 mb-4">
