@@ -5,9 +5,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CalculateController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\UserController;
-
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\MyUserController;
+use App\Http\Controllers\UsersController;
+use App\Http\Controllers\BlogsController;
 
 //ETOO
 use App\Http\Controllers\TrashController;
@@ -25,19 +26,30 @@ Route::prefix('Cerdenia_FINALS')->group(function(){
 });
 
 //ETOOOO
-Route::prefix('CDLWebDevFINALS')->group(function(){
-    Route::get('/trash',[TrashController::class,'index'])->name('trash.index');
-    Route::post('/restore/user/{id}',[TrashController::class, 'restoreUser'])->name('users.restoreUser');
-    Route::post('/delete/user/{id}',[TrashController::class,'deleteUser'])->name('users.permDeleteUser');
-    Route::post('/restore/blog/{id}',[TrashController::class,'restoreBlog'])->name('blogs.restoreBlog');
-    Route::post('/delete/blog/{id}',[TrashController::class,'deleteBlog'])->name('blogs.permDeleteBlog');
-    
-    Route::get('/users/create', [MyUserController::class, 'add']) ->name('myusers.adduser');
-    route::post('/users/create', [MyUserController::class, 'submit']) ->name('myusers.submituser');
-    route::get('/users/{user}/edit', [MyUserController::class, 'edit']) ->name('myusers.edituser');
-    Route::put('users/{user}', [MyUserController::class, 'update']) ->name('myusers.updateuser');
-    Route::get('/blogs/{blog}', [BlogController::class, 'details']) ->name ('blogs.details');
+Route::prefix('CDLWebDevFINALS')->group(function () {
+    // Trash routes
+    Route::get('/trash', [TrashController::class, 'index'])->name('trash.index');
+    Route::post('/restore/user/{id}', [TrashController::class, 'restoreUser'])->name('users.restoreUser');
+    Route::post('/delete/user/{id}', [TrashController::class, 'deleteUser'])->name('users.permDeleteUser');
+    Route::post('/restore/blog/{id}', [TrashController::class, 'restoreBlog'])->name('blogs.restoreBlog');
+    Route::post('/delete/blog/{id}', [TrashController::class, 'deleteBlog'])->name('blogs.permDeleteBlog');
+
+    // 1.1 Users List, Create, Edit & Delete
+    Route::get('/users', [App\Http\Controllers\UsersController::class, 'index'])->name('users.index');
+    Route::get('/users/create', [MyUserController::class, 'add'])->name('myusers.adduser');
+    Route::post('/users/create', [MyUserController::class, 'submit'])->name('myusers.submituser');
+    Route::get('/users/{user}/edit', [MyUserController::class, 'edit'])->name('myusers.edituser');
+    Route::put('/users/{user}', [MyUserController::class, 'update'])->name('myusers.updateuser');
+    Route::delete('/users/{id}', [App\Http\Controllers\UsersController::class, 'destroy'])->name('users.destroy');
+
+    // 1.3 Blogs List, Cards, Details, Comment & Delete
+    Route::get('/blogs', [BlogsController::class, 'index'])->name('cdl.blogs.index');
+    Route::get('/blogs/cards', [App\Http\Controllers\BlogsController::class, 'index'])->name('blogs.blogscards');
+    Route::get('/blogs/{id}/edit', fn ($id) => "Edit blog #{$id}")->name('blogs.blogsedit');
+    Route::get('/blogs/{blog}', [BlogController::class, 'details'])->name('blogs.details');
+    Route::get('/blogs/{id}', fn ($id) => "Blog detail #{$id}")->name('blogs.show');
     Route::post('/blogs/{blog}', [BlogController::class, 'comment'])->name('blogs.comment');
+    Route::delete('/blogs/{id}', [App\Http\Controllers\BlogsController::class, 'destroy'])->name('blogs.destroy');
 });
 
 
