@@ -1,4 +1,4 @@
-@extends('template.main')
+@extends('finalstemplate.main')
 @section('title', 'Edit your blog!')
 
 @section('content')

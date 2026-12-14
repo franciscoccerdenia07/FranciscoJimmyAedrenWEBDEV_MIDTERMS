@@ -1,4 +1,4 @@
-@extends('template.main')
+@extends('finalstemplate.main')
 @section('title', isset($user) ? 'Edit User' : 'Add New User')
 
 @section('content')
