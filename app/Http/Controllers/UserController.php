@@ -8,9 +8,11 @@ use Illuminate\Support\Facades\Log;
 use App\Models\User;
 use App\Http\Requests\UserRequest;
 use App\Models\Status;
+use Illuminate\Validation\Rule;
+
 class UserController extends Controller
 {
-   public function edit($id){
+  /* public function edit($id){
       Log::info('======EDIT/ID PAGE======');
       return view('user.edit', compact('id'));
    
@@ -67,6 +69,7 @@ class UserController extends Controller
 
 
    }
+*/      
      public function index(Request $request){
         $query = User::with('status')->withCount('blogs')->whereNull('deleted_at');
 
@@ -102,4 +105,54 @@ class UserController extends Controller
    public function back(){
       return redirect()->route('create');
    }
+
+   public function add() {
+      $statuses = DB::table('statuses')->get();
+      return view('myusers.addedit', compact('statuses'));
+  }
+
+  public function submit(Request $request) {
+
+      $request->validate([
+          'first_name' => ['required'],
+          'last_name' => ['required', 'min:2'],
+          'email' => ['required', 'email', Rule::unique('users','email')] ], 
+          ['email.unique' => 'This Email is already taken.']);
+
+
+      DB::table('users')-> insert([
+          'first_name' =>$request->input('first_name'),
+          'last_name' =>$request->input('last_name'),
+          'email'=>$request->input('email'),
+          'status_id'=>$request->input('status'),
+          'created_at'=>date('Y-m-d H:i:s')
+      ]);
+
+      return redirect()->route('users.index')->with('success', 'User Successfully Added.');
+  }
+
+  public function edit(User $user) {
+      $statuses = DB::table('statuses')->get();
+      return view('myusers.addedit', compact('statuses','user'));
+  }
+
+  public function update(Request $request, User $user) {
+
+     $request->validate([
+          'first_name' => ['required'],
+          'last_name' => ['required', 'min:2'],
+          'email' => ['required', 'email', Rule::unique('users','email')->ignore($user->id)] ], 
+          ['email.unique' => 'This Email is already taken.']);
+
+
+          $user-> update([
+              'first_name' =>$request->input('first_name'),
+              'last_name' =>$request->input('last_name'),
+              'email'=>$request->input('email'),
+              'status_id'=>$request->input('status'),
+              'updated_at'=>date('Y-m-d H:i:s')
+          ]);
+
+      return redirect()->route('users.index')->with('success', 'User Successfully Updated.');
+  }
 }

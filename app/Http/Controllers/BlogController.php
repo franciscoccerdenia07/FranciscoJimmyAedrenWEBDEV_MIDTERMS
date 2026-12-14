@@ -70,7 +70,7 @@ class BlogController extends Controller{
             ]);
         }
         Log::info('=====Done creating blog=====');
-        return redirect()->route('blogs.index');
+        return redirect()->route('cdl.blogs.index');
         
         }
     
