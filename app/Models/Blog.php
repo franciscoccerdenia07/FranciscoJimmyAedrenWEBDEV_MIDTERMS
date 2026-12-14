@@ -37,3 +37,12 @@ class Blog extends Model
         return $this->hasMany(Comment::class)->latest();
     }
 }
+
+/*
+1. niremove ko na ung imports and use ng SoftDeletes pati ung withTrashed since exclusive sya sa ganon 
+2. nilipat ko na din ung UsersController at BlogsController sa User/BlogController, refer nalang
+3. sa destroy methods, imbis na delete() agad, chinange ko na sa pinagusapan nating soft deletion way, 
+which is to set that blog/user using it's passed id parameter ung deleted_at to now which is current time/date na pinindot ung delete
+
+
+*/
