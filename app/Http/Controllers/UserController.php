@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Models\User;
 use App\Http\Requests\UserRequest;
+use App\Models\Status;
 class UserController extends Controller
 {
    public function edit($id){
@@ -47,7 +48,7 @@ class UserController extends Controller
         "last_name"=> $lastName,
         "email"=> $email,
         "birth_date"=> $birthDate,
-        "created_at"=> date('Y-m-d H-i-s'),
+        "created_at"=> date('Y-m-d H:i:s'),
         "status_id"=> $status
 
        ]);
@@ -61,11 +62,41 @@ class UserController extends Controller
 
    public function usersView(){
      // $users=DB::table('users')->get();   
-      $users=User::with('status')->get(); //select all fromusers join ON equivalent to status to status_id   USER belong to Status,  look at the column isaw Status_id, says belongs to me status model, the underscore is _id, status_id, that means connection with my status then _ the id from te other table
+      $users=User::with('status')->whereNull('deleted_at')->get(); //select all fromusers join ON equivalent to status to status_id   USER belong to Status,  look at the column isaw Status_id, says belongs to me status model, the underscore is _id, status_id, that means connection with my status then _ the id from te other table
       return view('user.list',compact('users')); //we calling $users
 
 
    }
+     public function index(Request $request){
+        $query = User::with('status')->withCount('blogs')->whereNull('deleted_at');
+
+        if ($request->filled('q')) {
+            $search = $request->q;
+            $query->where(function ($q) use ($search) {
+                $q->where('first_name', 'like', "%{$search}%")
+                  ->orWhere('last_name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('status_id')) {
+            $query->where('status_id', $request->status_id);
+        }
+
+        $users = $query->paginate(10)->withQueryString();
+        $statuses = Status::all();
+        $selectedStatus = $statuses->firstWhere('id', $request->status_id);
+
+        return view('users.index', compact('users', 'statuses', 'selectedStatus'));
+    }
+
+
+      public function destroy($id){
+        $user = User::whereNull('deleted_at')->find($id);
+        $user->deleted_at = now();
+         $user->save();
+        return redirect()->route('users.index')->with('success', 'User moved to trash');
+    }
 
 
    public function back(){

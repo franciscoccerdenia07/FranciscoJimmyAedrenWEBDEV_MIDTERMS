@@ -12,15 +12,40 @@ use App\Models\Category;
 use App\Models\Comment;
 
 class BlogController extends Controller{
-    public function index(){
-        Log::info('======BLOG LIST PAGE======');
-        $blogs = Blog::get();
-        return view('blogs.index', compact('blogs'));
+    public function index(Request $request)
+    {
+        $query = Blog::with(['user', 'category'])->whereNull('deleted_at');
+
+        if ($request->filled('q')) {
+            $query->where('title', 'like', "%{$request->q}%");
+        }
+
+        if ($request->filled('user_id')) {
+            $query->where('user_id', $request->user_id);
+        }
+
+        if ($request->filled('category_id')) {
+            $query->where('category_id', $request->category_id);
+        }
+
+        if ($request->filled('tag')) {
+            $query->whereHas('tags', function ($q) use ($request) {
+                $q->where('tags.id', $request->tag);
+            });
+        }
+
+        $blogs = $query->latest()->paginate(9)->withQueryString();
+         $authors = User::whereNull('deleted_at')->get();
+        $categories = Category::orderBy('name')->get();
+
+        return view('blogs.index', compact('blogs', 'authors', 'categories'));
     }
+
+
 
     public function create(){//BEFORE CREATING BLOG
         Log::info('======BLOG CREATE PAGE======');
-        $users = User::get();
+        $users = User::whereNull('deleted_at')->get();
         $tags=Tags::get();
         $category=Category::get();
         return view('blogs.create', compact('users','tags','category'));
@@ -52,10 +77,10 @@ class BlogController extends Controller{
 
         public function editBlog($id){
             Log::info('======EDIT BLOG======');
-            $users = User::get();
+            $users = User::whereNull('deleted_at')->get();
             $tags=Tags::get();
             $category=Category::get();
-            $blog=Blog::find($id);
+            $blog=Blog::whereNull('deleted_at')->find($id);
         return view('blogs.blogsEdit',compact('blog','users','tags','category'));
           
         }
@@ -98,5 +123,13 @@ class BlogController extends Controller{
 
             return back();
         }
+
+
+       public function destroy($id){
+        $blog = Blog::find($id);
+        $blog->deleted_at = now();
+        $blog->save();
+        return redirect()->route('blogs.index')->with('success', 'Blog moved to trash');
+}
     
 }

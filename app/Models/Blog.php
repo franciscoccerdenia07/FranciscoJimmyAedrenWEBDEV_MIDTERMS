@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\User;
 use App\Models\Tags;
 use App\Models\Category;
@@ -13,13 +12,11 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 #[Fillable(['user_id', 'category_id', 'title', 'description', 'body', 'updated_at'])]
 class Blog extends Model
 {
-    use SoftDeletes;
 
     protected $table = 'blogs';
-
     public function user()
     {
-        return $this->belongsTo(User::class)->withTrashed()->withDefault([
+        return $this->belongsTo(User::class)->withDefault([
             'first_name' => 'Unknown',
             'last_name' => 'Author',
         ]);
