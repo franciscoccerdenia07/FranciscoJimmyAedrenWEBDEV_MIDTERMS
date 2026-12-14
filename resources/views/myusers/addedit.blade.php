@@ -67,7 +67,7 @@
                 <button type="submit" class="btn btn-dark">
                     {{ isset($user) ? 'Update User' : 'Add User' }}
                 </button>
-                <a href="{{ route('myusers.index') }}" class="btn btn-outline-secondary btn-sm">
+                <a href="{{ route('users.index') }}" class="btn btn-outline-secondary btn-sm">
             Cancel
             </a>
             </div>

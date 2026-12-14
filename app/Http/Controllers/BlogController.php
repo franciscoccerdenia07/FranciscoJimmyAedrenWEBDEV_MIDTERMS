@@ -48,12 +48,13 @@ class BlogController extends Controller{
         $users = User::whereNull('deleted_at')->get();
         $tags=Tags::get();
         $category=Category::get();
-        return view('blogs.create', compact('users','tags','category'));
+        return view('blogs.blogscreate', compact('users','tags','category'));
     }
     public function store(Request $request){ //AFTERCREATING NEW BLOG
         Log::info("Created a blog");
         $blog_id=DB::table('blogs')->insertGetId([ // gets id of the new created blog
             'user_id'=> $request->input('user_id'),
+            'category_id' => $request->input('category'),
             'title'=> $request->input('title'),
             'description'=> $request->input('description'),
             'body'=> $request->input('body'),

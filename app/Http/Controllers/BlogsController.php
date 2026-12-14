@@ -32,7 +32,7 @@ class BlogsController extends Controller
         }
 
         $blogs = $query->latest()->paginate(9)->withQueryString();
-        $authors = User::withTrashed()->orderBy('first_name')->get();
+        $authors = User::orderBy('first_name')->get();
         $categories = Category::orderBy('name')->get();
 
         return view('blogs.index', compact('blogs', 'authors', 'categories'));
