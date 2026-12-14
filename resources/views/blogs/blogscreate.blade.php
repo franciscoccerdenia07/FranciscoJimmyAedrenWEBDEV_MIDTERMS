@@ -38,18 +38,7 @@
 
 
 
-        <div class="form-check">
-            <input class="form-check-input" type="checkbox" value="" id="checkDefault">
-            <label class="form-check-label" for="checkDefault">
-                Default checkbox
-            </label>
-
-            <input class="form-check-input" type="checkbox" value="" id="checkChecked" checked>
-            <label class="form-check-label" for="checkChecked">
-                Checked checkbox
-            </label>
-        </div>
-
+    
 
 
         <div class="mb-3">
@@ -64,7 +53,7 @@
 
         <div class="mb-3">
              <label for="body" class="form-label">BODY</label>
-            <input type="text" id="body" name="body" class="form-control"placeholder="Write content here.."></input>
+            <textarea id="body" name="body" class="form-control"placeholder="Write content here.."></textarea>
         </div>
 
         <button type="submit" class="btn btn-dark"> Publish blog</button>
