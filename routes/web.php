@@ -11,7 +11,7 @@ use App\Http\Controllers\MyUserController;
 
 //ETOO
 use App\Http\Controllers\TrashController;
-
+use App\Models\Blog;
 
 Route::prefix('Cerdenia_FINALS')->group(function(){ 
     Route::get('users',[MyUserController::class, 'index'])->name('myusers.index');
@@ -20,8 +20,8 @@ Route::prefix('Cerdenia_FINALS')->group(function(){
     Route::get('blogs',[BlogController::class, 'index'])->name('blogs.index');
     Route::get('blogs/create',[BlogController::class, 'create'])->name('blogs.create');
     Route::post('blogs',[BlogController::class, 'store'])->name('blogs.store');
-    Route::get('blogs/{id}/edit', [BlogController::class,'editBlog'])->name('blogs.blogsedit');
-    Route::get('blogs/{id}/update', [BlogController::class,'updateBlog'])->name('blogs.blogsupdate');
+    Route::get('blogs/{blog}/edit', [BlogController::class,'editBlog'])->name('blogs.blogsedit');
+    Route::put('blogs/{blog}/edit', [BlogController::class,'updateBlog'])->name('blogs.blogsupdate');
 });
 
 //ETOOOO
@@ -36,6 +36,8 @@ Route::prefix('CDLWebDevFINALS')->group(function(){
     route::post('/users/create', [MyUserController::class, 'submit']) ->name('myusers.submituser');
     route::get('/users/{user}/edit', [MyUserController::class, 'edit']) ->name('myusers.edituser');
     Route::put('users/{user}', [MyUserController::class, 'update']) ->name('myusers.updateuser');
+    Route::get('/blogs/{blog}', [BlogController::class, 'details']) ->name ('blogs.details');
+    Route::post('/blogs/{blog}', [BlogController::class, 'comment'])->name('blogs.comment');
 });
 
 

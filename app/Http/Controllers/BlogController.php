@@ -9,6 +9,8 @@ use App\Models\Blog;
 use App\Models\User;
 use App\Models\Tags;
 use App\Models\Category;
+use App\Models\Comment;
+
 class BlogController extends Controller{
     public function index(){
         Log::info('======BLOG LIST PAGE======');
@@ -58,8 +60,8 @@ class BlogController extends Controller{
           
         }
 
-        public function updateBlog(Request $request, $id){
-                DB::table('blogs')->where('id', $id)->update([
+        public function updateBlog(Request $request, Blog $blog){
+                $blog->update([
                 'user_id' => $request->input('user_id'),
                 'category_id' => $request->input('category'),
                 'title' => $request->input('title'),
@@ -68,17 +70,33 @@ class BlogController extends Controller{
                 'updated_at' => date('Y-m-d H:i:s')
             ]);
             
-               DB::table('blog_tag')->where('blog_id', $id)->delete();
+            $blog->tags()->sync($request->input('tags'  , [])); 
 
-            foreach($request->input('tags',[]) as $tag_id){
-                DB::table('blog_tag')->insert([
-                    'blog_id'=>$id,
-                    'tag_id'=>$tag_id
-                ]);
-            }
             Log::info("====EDITED/UPDATED BLOG====");
             return redirect()->route('blogs.index');
         }
 
+        public function details(Blog $blog) {
+            $blog -> load(['comment', 'tags', 'user', 'category']);
+            $users = User::get();
+            return view('blogs.details', compact('blog', 'users'));
+        }
+
+        public function comment(Request $request, Blog $blog){
+            
+            //$request->validate([
+            //    'comment_details' => ['required']
+            //]);
+
+           DB::table('comments')->insert([
+                'user_id' => $request->input('user_id'),
+                'blog_id' => $blog -> id,
+                'comment_details' => $request->input('comment'),
+                'created_at' => date('Y-m-d H:i:s')
+            ]);
+            
+
+            return back();
+        }
     
 }

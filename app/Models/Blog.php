@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use App\Models\Tags;
 use App\Models\Category;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+
+#[Fillable(['user_id', 'category_id', 'title', 'description', 'body', 'updated_at'])]
 class Blog extends Model{
     protected $table ="blogs";
     public function user(){
@@ -16,10 +19,13 @@ class Blog extends Model{
     }
 
     public function tags(){
-            return $this->hasMany(Tags::class);
+            return $this->belongsToMany(Tags::class, 'blog_tag');
         }
     public function category(){
             return $this->belongsTo(Category::class);
+        }
+    public function comment(){
+            return $this->hasMany(Comment::class)->latest();
         }
 }
 
