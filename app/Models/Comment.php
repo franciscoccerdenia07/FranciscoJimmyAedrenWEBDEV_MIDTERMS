@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['user_id', 'blog_id', 'comment_details', 'created_at'])]
 class Comment extends Model
 {
+    protected $table="comments";
     public function blog(){
         return $this->belongsTo(Blog::class, 'blog_id');
     }

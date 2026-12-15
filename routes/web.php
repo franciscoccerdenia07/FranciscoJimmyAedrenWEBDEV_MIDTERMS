@@ -55,10 +55,9 @@ Route::prefix('CDLWebDevFINALS')->group(function () {
     Route::put('/blogs/{blog}/edit', [BlogController::class, 'updateBlog'])->name('blogs.blogsupdate');
 
     Route::get('/blogs/{blog}', [BlogController::class, 'details'])->name('blogs.details');
-    Route::post('/blogs/{blog}', [BlogController::class, 'comment'])->name('blogs.comment');
+    Route::post('/blogs/comment/{blog}', [BlogController::class, 'comment'])->name('blogs.comment');
 
     Route::delete('/blogs/{id}', [BlogController::class, 'destroy'])->name('blogs.destroy');
-     Route::get('/blogs/{id}', fn ($id) => "Blog detail #{$id}")->name('blogs.show');
 
 });
 /*

@@ -51,8 +51,8 @@
 
 
     <table class="table table-hover shadow-lg">
-        <colgroup>
-            <col style="width: 30%;">
+        <colgroup> <!-- forda 4 columns-->
+            <col style="width: 30%;"> 
             <col style="width: 20%;">
             <col style="width: 20%;">
             <col style="width: 30%;">
