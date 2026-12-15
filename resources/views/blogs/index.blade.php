@@ -76,6 +76,7 @@
                                     data-bs-toggle="modal"
                                     data-bs-target="#deleteConfirmModal"
                                     data-action="{{ route('blogs.destroy', $blog->id) }}"
+                                    data-method="DELETE"
                                     data-title="Delete blog?"
                                     data-message="Are you sure you want to delete '{{ $blog->title }}'? This blog will be moved to Trash and can be restored later.">
                                     Delete

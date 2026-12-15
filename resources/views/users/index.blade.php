@@ -9,7 +9,6 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
-
     <div class="d-flex justify-content-end mb-3">
         <a href="{{ route('myusers.adduser') }}" class="btn btn-dark">Add user</a>
     </div>

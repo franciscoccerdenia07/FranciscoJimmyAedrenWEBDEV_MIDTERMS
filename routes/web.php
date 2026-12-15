@@ -27,14 +27,14 @@ use App\Models\Blog;
 */
 //ETOOOO
 Route::prefix('CDLWebDevFINALS')->group(function () {
-    // Trash routes
+    //Trash routes
     Route::get('/trash', [TrashController::class, 'index'])->name('trash.index');
     Route::post('/restore/user/{id}', [TrashController::class, 'restoreUser'])->name('users.restoreUser');
     Route::post('/delete/user/{id}', [TrashController::class, 'deleteUser'])->name('users.permDeleteUser');
     Route::post('/restore/blog/{id}', [TrashController::class, 'restoreBlog'])->name('blogs.restoreBlog');
     Route::post('/delete/blog/{id}', [TrashController::class, 'deleteBlog'])->name('blogs.permDeleteBlog');
 
-    // 1.1 Users List, Create, Edit & Delete
+    //Users list, create, edit, delete
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UserController::class, 'add'])->name('myusers.adduser');
     Route::post('/users/create', [UserController::class, 'submit'])->name('myusers.submituser');
@@ -42,21 +42,15 @@ Route::prefix('CDLWebDevFINALS')->group(function () {
     Route::put('/users/{user}', [UserController::class, 'update'])->name('myusers.updateuser');
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 
-// 1.3 Blogs List, Cards, Create, Edit, Details, Comment & Delete
-
+//Blogs list, cards,create, edit, details, comment, delete
     Route::get('/blogs', [BlogController::class, 'index'])->name('cdl.blogs.index');
     Route::get('/blogs/cards', [BlogController::class, 'index'])->name('blogs.blogscards');
-
-
     Route::get('/newblogs/blogscreate', [BlogController::class, 'create'])->name('blogs.blogscreate');
     Route::post('/newblogs', [BlogController::class, 'store'])->name('blogs.store');
-
     Route::get('/blogs/blogsedit/{id}', [BlogController::class, 'editBlog'])->name('blogs.blogsedit');
     Route::put('/blogs/{blog}/edit', [BlogController::class, 'updateBlog'])->name('blogs.blogsupdate');
-
     Route::get('/blogs/{blog}', [BlogController::class, 'details'])->name('blogs.details');
     Route::post('/blogs/comment/{blog}', [BlogController::class, 'comment'])->name('blogs.comment');
-
     Route::delete('/blogs/{id}', [BlogController::class, 'destroy'])->name('blogs.destroy');
     Route::delete('/blogs/comment/{id}', [BlogController::class, 'deleteComment'])->name('blogs.deleteComment');
 
