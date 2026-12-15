@@ -7,11 +7,10 @@
         <div class="d-flex flex-wrap small gap-2 mb-3">
             <span> <strong>{{ $blog->user->first_name }} {{ $blog->user->last_name }}</strong> </span>
             @forelse ($blog->tags as $tag)
-                <span class="badge rounded-pill text-bg-primary">{{ $tag->name }}</span>
+                <a href="{{ route('cdl.blogs.index', ['tag' => $tag->id]) }}"class="badge bg-primary text-decoration-none">{{ $tag->name }}</a>
             @empty
-                <span class="text-muted small">No tags</span>    
+                <span class="text-muted small">No tags</span> 
             @endforelse
-            <span>{{ $blog->created_at->format('M d, Y') }}</span>
         </div>
     </header>
 
