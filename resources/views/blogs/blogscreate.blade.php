@@ -18,7 +18,7 @@
         <div class="mb-3">
             <label for="category" class="form-label">Category</label>
             <select id="category" name="category" class="form-select"> 
-                <option selected>Please choose category</option>
+                <option value="">Please choose category</option>
                 @foreach ($category as $categ)
                 <option value="{{ $categ->id }}">{{$categ->name}}</option>
                 @endforeach

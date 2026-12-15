@@ -56,7 +56,7 @@ class BlogController extends Controller{
         Log::info("Created a blog");
         $blog_id=DB::table('blogs')->insertGetId([ // gets id of the new created blog
             'user_id'=> $request->input('user_id'),
-            'category_id'=> $request->input('category'),
+            'category_id'=> $request->input('category')?: null,
             'title'=> $request->input('title'),
             'description'=> $request->input('description'),
             'body'=> $request->input('body'),
@@ -91,7 +91,7 @@ class BlogController extends Controller{
         public function updateBlog(BlogRequest $request, Blog $blog){
                 $blog->update([
                 'user_id' => $request->input('user_id'),
-                'category_id' => $request->input('category'),
+                'category_id' => $request->input('category')?: null,
                 'title' => $request->input('title'),
                 'description' => $request->input('description'),
                 'body' => $request->input('body'),
@@ -114,15 +114,14 @@ class BlogController extends Controller{
             return back()->with('success', 'Comment deleted successfully.');
     }
         public function comment(CommentRequest $request, Blog $blog){
-
            DB::table('comments')->insert([
-                'user_id' => $request->input('user_id'),
-                'blog_id' => $blog -> id,
-                'comment' => $request->input('comment'),
+                'user_id'=> $request->input('user_id'),
+                'blog_id'=> $blog -> id,
+                'comment_details'=> $request->input('comment'),
                 'created_at' => date('Y-m-d H:i:s')
             ]);
             
-            return redirect()->route('cdl.blogs.index');
+            return back();
         }
 
 

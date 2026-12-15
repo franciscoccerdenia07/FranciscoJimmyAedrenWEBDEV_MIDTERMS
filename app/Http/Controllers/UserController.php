@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Http\Requests\UserRequest;
 use App\Models\Status;
 use Illuminate\Validation\Rule;
+use App\Http\Requests\UpdateUserRequest;
 
 class UserController extends Controller
 {
@@ -130,7 +131,7 @@ class UserController extends Controller
       return view('myusers.addedit', compact('statuses','user'));
   }
 
-  public function update(Request $request, User $user) {
+  public function update(UpdateUserRequest $request, User $user) {
 
           $user-> update([
               'first_name' =>$request->input('first_name'),

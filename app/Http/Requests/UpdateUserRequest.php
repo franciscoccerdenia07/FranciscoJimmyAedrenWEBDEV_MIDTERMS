@@ -22,12 +22,17 @@ class UpdateUserRequest extends FormRequest
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
-    public function rules(User $user): array
+
+    public function rules(): array
     {
+        $user = $this->route('user');
+
         return [
-            'first_name' => ['required'],
-            'last_name' => ['required', 'min:2'],
-            'email' => ['required', 'email', Rule::unique('users','email')->ignore($user->id)] 
+            'first_name'=> ['required', 'max:255'],
+            'last_name'=>['required','max:255'],
+            'email'=>['required','email',
+                Rule::unique('users', 'email')->ignore($user->id)
+            ],
         ];
     }
 

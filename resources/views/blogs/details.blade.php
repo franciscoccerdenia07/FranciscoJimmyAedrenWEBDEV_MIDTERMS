@@ -7,7 +7,9 @@
         <div class="d-flex flex-wrap small gap-2 mb-3">
          <span class="text-muted">{{ $blog->user->first_name }} {{ $blog->user->last_name }}</span>
 
-            <span class="badge bg-secondary">{{ $blog->category->name }} </span>
+            @if ($blog->category)
+                <span class="badge bg-secondary">{{ $blog->category->name }}</span><!-- basically if the blog has category then it will show, if nothing, it does not show anything-->
+            @endif
 
             @forelse ($blog->tags as $tag)
                 <a href="{{ route('cdl.blogs.index', ['tag' => $tag->id]) }}"class="badge bg-primary text-decoration-none">{{ $tag->name }}</a>
@@ -41,17 +43,18 @@
                 <span class="text-muted fw-normal">{{ \Carbon\Carbon::parse($comment->created_at)->diffForHumans() }}</span> 
             </div>
 
-            <form action="{{ route('blogs.deleteComment', $comment->id) }}" method="POST">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="btn btn-sm btn-outline-danger">
-                    Delete
-                </button>
-            </form>
+            <button type="button"
+                class="btn btn-sm btn-outline-danger"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteConfirmModal"
+                data-action="{{ route('blogs.deleteComment', $comment->id) }}"
+                data-title="Delete comment?"
+                data-message="Are you sure you want to delete this comment? This action cannot be undone."
+                data-button="Delete">
+                Delete 
+            </button> <!-- we reuse delete button-->
         </div>
-        <p class="mb-0 mt-2">
-            {{$comment->comment}}
-        </p>
+        <p class="mb-0 mt-2">{{$comment->comment_details}}</p>
     @empty
         <p class="text-muted">No comments yet.</p>
     @endforelse
@@ -77,5 +80,7 @@
     
     <button type="submit" class="btn btn-dark">Post Comment</button>
     </form>
+
+    <x-delete />
 </div>
 @endsection
