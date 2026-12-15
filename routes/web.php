@@ -48,8 +48,8 @@ Route::prefix('CDLWebDevFINALS')->group(function () {
     Route::get('/blogs/cards', [BlogController::class, 'index'])->name('blogs.blogscards');
 
 
-    Route::get('/blogs/blogscreate', [BlogController::class, 'create'])->name('blogs.blogscreate');
-    Route::post('/blogs', [BlogController::class, 'store'])->name('blogs.store');
+    Route::get('/newblogs/blogscreate', [BlogController::class, 'create'])->name('blogs.blogscreate');
+    Route::post('/newblogs', [BlogController::class, 'store'])->name('blogs.store');
 
     Route::get('/blogs/blogsedit/{id}', [BlogController::class, 'editBlog'])->name('blogs.blogsedit');
     Route::put('/blogs/{blog}/edit', [BlogController::class, 'updateBlog'])->name('blogs.blogsupdate');

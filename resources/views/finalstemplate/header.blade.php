@@ -11,19 +11,19 @@
        <ul class="navbar-nav">
        
        <li class="nav-item">
-        <a class="nav-link" href="{{route('users.index')}}">Users</a>
+        <a class="nav-link {{ request()->is('CDLWebDevFINALS/users*') ? 'active' : '' }}"href="{{ route('users.index') }}">Users</a>
         </li>
 
         <li class="nav-item">
-        <a class="nav-link" href="{{route('cdl.blogs.index')}}">Blogs</a>
+        <a class="nav-link {{ request()->is('CDLWebDevFINALS/blogs*') ? 'active' : '' }}"href="{{ route('cdl.blogs.index') }}">Blogs</a>
         </li>
 
         <li class="nav-item">
-        <a class="nav-link" href="{{ route('blogs.blogscreate')}}">New blog</a>
+            <a class="nav-link {{ request()->is('CDLWebDevFINALS/newblogs/blogscreate') ? 'active' : '' }}"href="{{ route('blogs.blogscreate') }}">New blog</a>
         </li>
 
         <li class="nav-item">
-        <a class="nav-link" href="{{ route('trash.index')}}">Trash</a>
+        <a class="nav-link {{ request()->is('CDLWebDevFINALS/trash*') ? 'active' : '' }}" href="{{ route('trash.index') }}">Trash</a>
         </li>
       </ul>
     </div>

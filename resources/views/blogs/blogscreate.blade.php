@@ -16,7 +16,7 @@
         </div>
 
         <div class="mb-3">
-            <label for="category" class="form-label">CATEGORY</label>
+            <label for="category" class="form-label">Category</label>
             <select id="category" name="category" class="form-select"> 
                 <option selected>Please choose category</option>
                 @foreach ($category as $categ)
@@ -28,11 +28,11 @@
 
 
         <div class="mb-3">
-             <label for="title" class="form-label"> TITLE</label>
+             <label for="title" class="form-label">Title</label>
             <input type="text" id="title" name="title" class="form-control" placeholder="Write your title here...">
         </div>
         <div class="mb-3">
-             <label for="description" class="form-label">DESCRIPTION  </label>
+             <label for="description" class="form-label">Description  </label>
             <input type="text" id="description" name="description" class="form-control"placeholder="Write description here...">
         </div>
 
@@ -42,9 +42,9 @@
 
 
         <div class="mb-3">
-            <label for="user_id" class="form-label">TAGS</label>
+            <label for="user_id" class="form-label">Tags: </label>
                 @foreach ($tags as $tag)
-                    <input class="form-check-input" type="checkbox" value="{{$tag->id }}" id="tag: {{$tag->id }}" name="tags[]" checked>
+                    <input class="form-check-input" type="checkbox" value="{{$tag->id }}" id="tag: {{$tag->id }}" name="tags[]" >
                     <label class="form-check-label" for="tag: {{$tag->id }}">{{$tag->name}}</label>
                 @endforeach <!--in bootstrap checkboxx/radios -->
         </div>
@@ -52,7 +52,7 @@
 
 
         <div class="mb-3">
-            <label for="body" class="form-label">BODY</label>
+            <label for="body" class="form-label">Body</label>
             <textarea id="body" name="body" class="form-control"></textarea>
         </div>
 
