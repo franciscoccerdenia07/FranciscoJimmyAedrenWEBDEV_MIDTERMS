@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AddUserRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -111,14 +112,7 @@ class UserController extends Controller
       return view('myusers.addedit', compact('statuses'));
   }
 
-  public function submit(Request $request) {
-
-      $request->validate([
-          'first_name' => ['required'],
-          'last_name' => ['required', 'min:2'],
-          'email' => ['required', 'email', Rule::unique('users','email')] ], 
-          ['email.unique' => 'This Email is already taken.']);
-
+  public function submit(AddUserRequest $request) {
 
       DB::table('users')-> insert([
           'first_name' =>$request->input('first_name'),
@@ -137,13 +131,6 @@ class UserController extends Controller
   }
 
   public function update(Request $request, User $user) {
-
-     $request->validate([
-          'first_name' => ['required'],
-          'last_name' => ['required', 'min:2'],
-          'email' => ['required', 'email', Rule::unique('users','email')->ignore($user->id)] ], 
-          ['email.unique' => 'This Email is already taken.']);
-
 
           $user-> update([
               'first_name' =>$request->input('first_name'),

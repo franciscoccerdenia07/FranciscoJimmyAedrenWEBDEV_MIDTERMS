@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\BlogRequest;
+use App\Http\Requests\CommentRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
@@ -50,7 +52,7 @@ class BlogController extends Controller{
         $category=Category::get();
         return view('blogs.blogscreate', compact('users','tags','category'));
     }
-    public function store(Request $request){ //AFTERCREATING NEW BLOG
+    public function store(BlogRequest $request){ //AFTERCREATING NEW BLOG
         Log::info("Created a blog");
         $blog_id=DB::table('blogs')->insertGetId([ // gets id of the new created blog
             'user_id'=> $request->input('user_id'),
@@ -86,7 +88,7 @@ class BlogController extends Controller{
           
         }
 
-        public function updateBlog(Request $request, Blog $blog){
+        public function updateBlog(BlogRequest $request, Blog $blog){
                 $blog->update([
                 'user_id' => $request->input('user_id'),
                 'category_id' => $request->input('category'),
@@ -112,10 +114,6 @@ class BlogController extends Controller{
             return back()->with('success', 'Comment deleted successfully.');
     }
         public function comment(Request $request, Blog $blog){
-            
-            //$request->validate([
-            //    'comment_details' => ['required']
-            //]);
 
            DB::table('comments')->insert([
                 'user_id' => $request->input('user_id'),
@@ -124,7 +122,6 @@ class BlogController extends Controller{
                 'created_at' => date('Y-m-d H:i:s')
             ]);
             
-
             return redirect()->route('cdl.blogs.index');
         }
 
