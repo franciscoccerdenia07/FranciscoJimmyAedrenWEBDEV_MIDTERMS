@@ -56,6 +56,7 @@
             </button> <!-- we reuse delete button-->
         </div>
         <p class="mb-0 mt-2">{{$comment->comment_details}}</p>
+    </div>
     @empty
         <p class="text-muted">No comments yet.</p>
     @endforelse
