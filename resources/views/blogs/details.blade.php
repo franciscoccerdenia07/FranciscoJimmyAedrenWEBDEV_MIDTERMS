@@ -48,6 +48,7 @@
                 data-bs-toggle="modal"
                 data-bs-target="#deleteConfirmModal"
                 data-action="{{ route('blogs.deleteComment', $comment->id) }}"
+                data-method="DELETE"
                 data-title="Delete comment?"
                 data-message="Are you sure you want to delete this comment? This action cannot be undone."
                 data-button="Delete">

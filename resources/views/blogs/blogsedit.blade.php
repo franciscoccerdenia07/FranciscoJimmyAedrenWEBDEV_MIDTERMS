@@ -17,7 +17,7 @@
         </div>
 
         <div class="mb-3">
-            <label for="category" class="form-label">CATEGORY</label>
+            <label for="category" class="form-label">Category</label>
             <select id="category" name="category" class="form-select"> 
                 <option selected value="{{$blog->category_id}}">{{$blog->category->name}}</option>
                 @foreach ($category as $categ)
@@ -29,11 +29,11 @@
 
 
         <div class="mb-3">
-             <label for="title" class="form-label"> TITLE</label>
+             <label for="title" class="form-label"> Title</label>
             <input type="text" id="title" name="title" class="form-control" value="{{$blog->title}}">
         </div>
         <div class="mb-3">
-             <label for="description" class="form-label">DESCRIPTION  </label>
+             <label for="description" class="form-label">Description  </label>
             <input type="text" id="description" name="description" value="{{$blog->description}}" class="form-control">
         </div>
 
@@ -41,7 +41,7 @@
 
 <!--retrieve tags first -->
         <div class="mb-3">
-            <label for="user_id" class="form-label">TAGS</label>
+            <label for="user_id" class="form-label">Tags: </label>
                @foreach ($tags as $tag)
                 <input type="checkbox" name="tags[]" value="{{ $tag->id }}">
                 {{ $tag->name }}
@@ -51,7 +51,7 @@
 
 
         <div class="mb-3">
-            <label for="body" class="form-label">BODY</label>
+            <label for="body" class="form-label">Body</label>
             <textarea id="body" name="body" class="form-control">{{old('body',$blog->body) }}</textarea>
         </div>
 

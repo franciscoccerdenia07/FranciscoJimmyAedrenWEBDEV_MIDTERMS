@@ -67,6 +67,7 @@
                                 data-bs-toggle="modal"
                                 data-bs-target="#deleteConfirmModal"
                                 data-action="{{ route('users.destroy', $user->id) }}"
+                                data-method="DELETE"
                                 data-title="Delete user?"
                                 data-message="Are you sure you want to delete {{ $user->first_name }} {{ $user->last_name }}? This user will be moved to Trash and can be restored later.">
                                 Delete

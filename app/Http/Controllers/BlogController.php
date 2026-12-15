@@ -98,7 +98,7 @@ class BlogController extends Controller{
                 'updated_at' => date('Y-m-d H:i:s')
             ]);
             
-            $blog->tags()->sync($request->input('tags'  , [])); 
+            $blog->tags()->sync($request->input('tags',[])); 
 
             Log::info("====EDITED/UPDATED BLOG====");
             return redirect()->route('cdl.blogs.index')->with('success', 'Blog updated successfully!');;
