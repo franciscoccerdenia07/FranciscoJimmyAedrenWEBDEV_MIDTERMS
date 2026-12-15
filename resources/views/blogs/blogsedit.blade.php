@@ -55,6 +55,13 @@
             <textarea id="body" name="body" class="form-control">{{old('body',$blog->body) }}</textarea>
         </div>
 
+
+        
+        <div class="mt-3">
+            <button type="submit" class="btn btn-dark">Save Changes</button>
+            <a href="{{ route('cdl.blogs.index') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+
     </form>
 </div>
 
