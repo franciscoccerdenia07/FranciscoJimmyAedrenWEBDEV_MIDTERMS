@@ -58,7 +58,7 @@
                                 <span class="badge bg-secondary">{{ $blog->category->name ?? 'Uncategorized' }}</span>
                             </div>
                             <h5 class="card-title">
-                                <a href="{{ route('blogs.show', $blog->id) }}" class="text-decoration-none text-dark">
+                                <a href="{{ route('blogs.details', $blog->id) }}" class="text-decoration-none text-dark">
                                     {{ $blog->title }}
                                 </a>
                             </h5>

@@ -1,6 +1,7 @@
 @extends('finalstemplate.main')
 @section('title', 'Add New User')
 
+
 @section('content')
 <div class="container">
     <form action="{{ route('myusers.submituser') }}" method="POST" class="shadow-lg p-4">
