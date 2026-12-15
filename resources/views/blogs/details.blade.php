@@ -11,6 +11,7 @@
             @empty
                 <span class="text-muted small">No tags</span> 
             @endforelse
+            <span>{{ $blog->created_at->format('M d, Y') }}</span>
         </div>
     </header>
 
