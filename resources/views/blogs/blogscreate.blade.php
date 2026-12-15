@@ -69,9 +69,13 @@
             placeholder: 'Write blog body here...',
             height:200,
             toolbar:[
-                ['style', ['bold', 'italic', 'underline', 'strikethrough']],
-                ['misc', ['undo', 'redo']]
+                ['style', ['bold', 'italic', 'strikethrough']],
+                ['para', ['ul', 'ol', 'blockquote']],
+                ['insert', ['link']],
+                ['misc', ['undo', 'redo']],
+                ['view', ['fullscreen']]
             ]
+            
         });
     });
 </script>

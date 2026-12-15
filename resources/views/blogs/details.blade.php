@@ -5,7 +5,10 @@
 <div class="container my-4">
     <header class="border-bottom pb-3 mb-4">
         <div class="d-flex flex-wrap small gap-2 mb-3">
-            <span> <strong>{{ $blog->user->first_name }} {{ $blog->user->last_name }}</strong> </span>
+         <span class="text-muted">{{ $blog->user->first_name }} {{ $blog->user->last_name }}</span>
+
+            <span class="badge bg-secondary">{{ $blog->category->name }} </span>
+
             @forelse ($blog->tags as $tag)
                 <a href="{{ route('cdl.blogs.index', ['tag' => $tag->id]) }}"class="badge bg-primary text-decoration-none">{{ $tag->name }}</a>
             @empty
@@ -16,7 +19,7 @@
     </header>
 
     <article class="lh-lg">
-        {!! nl2br(e($blog->body)) !!}
+        {!! $blog->body !!}
     </article>
 </div>
 
@@ -24,15 +27,31 @@
     <h2 class="h4 mb-3">
        Comments ({{$blog->comment->count()}})
     </h2>
-    @forelse ($blog->comment as $comment)
-        <div class="border rounded p-3 mb-2">
-            <div class="fw-semibold">
-                {{$comment->user->first_name.' '.$comment->user->last_name.' '.$comment->created_at}}
-            </div>
-            <p class ="mb-0 mt-1">
-                {{$comment->comment_details}}
-            </p>
+
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
         </div>
+    @endif
+    @forelse ($blog->comment as $comment)
+    <div class="border rounded p-3 mb-2">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="fw-semibold">
+                {{$comment->user->first_name.' '.$comment->user->last_name.' '}}
+                <span class="text-muted fw-normal">{{ \Carbon\Carbon::parse($comment->created_at)->diffForHumans() }}</span> 
+            </div>
+
+            <form action="{{ route('blogs.deleteComment', $comment->id) }}" method="POST">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-sm btn-outline-danger">
+                    Delete
+                </button>
+            </form>
+        </div>
+        <p class="mb-0 mt-2">
+            {{$comment->comment_details}}
+        </p>
     @empty
         <p class="text-muted">No comments yet.</p>
     @endforelse
@@ -53,7 +72,7 @@
     </div>
 
     <div class="mb-3">
-            <textarea id="comment" name="comment" class="form-control" placeholder="Ilagay ang comment."></textarea>
+            <textarea id="comment" name="comment" class="form-control" placeholder="Put comment here..."></textarea>
     </div>
     
     <button type="submit" class="btn btn-dark">Post Comment</button>
