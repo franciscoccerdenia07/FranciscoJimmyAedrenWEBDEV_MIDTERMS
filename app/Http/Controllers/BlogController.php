@@ -99,7 +99,7 @@ class BlogController extends Controller{
             $blog->tags()->sync($request->input('tags'  , [])); 
 
             Log::info("====EDITED/UPDATED BLOG====");
-            return redirect()->route('blogs.index');
+            return redirect()->route('cdl.blogs.index');
         }
 
         public function details(Blog $blog) {
@@ -130,7 +130,7 @@ class BlogController extends Controller{
         $blog = Blog::whereNull('deleted_at')->find($id);
         $blog->deleted_at = now();
         $blog->save();
-        return redirect()->route('blogs.index')->with('success', 'Blog moved to trash');
+        return redirect()->route('cdl.blogs.index')->with('success', 'Blog moved to trash');
 }
     
 }

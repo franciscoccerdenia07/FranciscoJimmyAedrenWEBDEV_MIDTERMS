@@ -1,4 +1,4 @@
-@extends('template.main')
+@extends('finalstemplate.main')
 @section('title', 'Edit your blog!')
 
 @section('content')
@@ -55,7 +55,6 @@
             <textarea id="body" name="body" class="form-control">{{old('body',$blog->body) }}</textarea>
         </div>
 
-        <button type="submit" class="btn btn-dark">Update blog</button>
     </form>
 </div>
 

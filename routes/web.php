@@ -8,7 +8,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\MyUserController;
 use App\Http\Controllers\UsersController;
-use App\Http\Controllers\BlogsController;
+
 
 //ETOO
 use App\Http\Controllers\TrashController;
@@ -58,6 +58,7 @@ Route::prefix('CDLWebDevFINALS')->group(function () {
     Route::post('/blogs/{blog}', [BlogController::class, 'comment'])->name('blogs.comment');
 
     Route::delete('/blogs/{id}', [BlogController::class, 'destroy'])->name('blogs.destroy');
+     Route::get('/blogs/{id}', fn ($id) => "Blog detail #{$id}")->name('blogs.show');
 
 });
 /*
