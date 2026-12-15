@@ -3,7 +3,6 @@
         <div class="modal-content">
             <form id="deleteForm" method="POST" action="">
                 @csrf
-                @method('DELETE')
                 <div class="modal-header">
                     <h5 class="modal-title" id="deleteTitle">Delete item?</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

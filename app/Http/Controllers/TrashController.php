@@ -25,15 +25,20 @@ class TrashController extends Controller
         $user=User::find($id); //find basically SELECT * FROM table where id=whatever 
         $user->deleted_at=null; //set its deleted_at column to null 
         $user->save(); //basically update , overall update in table where id is this and set its deleted_at column to not null 
-        return redirect()->route('trash.index');
+        return redirect()->route('trash.index')->with('success', 'User restored successfully!');
     }
 
     public function deleteUser($id){
-        Log::info('====USER DELETED PERMANANTLY====');
-        $user=User::find($id);
-        $user->delete();
-        return redirect()->route('trash.index');
-    }
+    DB::transaction(function () use ($id) {
+        $blogIds = Blog::where('user_id', $id)->pluck('id');
+        DB::table('comments')->where('user_id',$id)->orWhereIn('blog_id', $blogIds)->delete();
+        DB::table('blog_tag')->whereIn('blog_id',$blogIds)->delete();
+        DB::table('blogs')->where('user_id',$id)->delete();
+        DB::table('users')->where('id', $id)->delete();
+    });
+
+    return redirect()->route('trash.index')->with('success','User and records permanently deleted!');
+}
 
 
 
@@ -43,16 +48,19 @@ class TrashController extends Controller
         $blog=Blog::find($id);
         $blog->deleted_at=null;
         $blog->save();
-        return redirect()->route('trash.index');
+        return redirect()->route('trash.index')->with('success','Blog restored successfully!');
     }
 
 
 
-    public function deleteBlog($id){
-        Log::info('====BLOG DELETED PERMANENTLY====');
-        $blog=Blog::find($id);
-        $blog->delete();
-        return redirect()->route('trash.index');
+   public function deleteBlog($id){
+        DB::transaction(function()use ($id) {
+            DB::table('comments')->where('blog_id', $id)->delete();
+            DB::table('blog_tag')->where('blog_id', $id)->delete();
+            DB::table('blogs')->where('id', $id)->delete();
+        });
+
+        return redirect()->route('trash.index')->with('success', 'Blog permanently deleted!');
     }
 }
 

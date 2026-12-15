@@ -61,6 +61,12 @@ Route::prefix('CDLWebDevFINALS')->group(function () {
     Route::delete('/blogs/comment/{id}', [BlogController::class, 'deleteComment'])->name('blogs.deleteComment');
 
 });
+
+
+
+Route::fallback(function () {
+    return "<h1>404 !!!  Page Not Found !!!</h1>";
+});
 /*
 //create.blade.php
 Route::get('/', [PagesController::class, 'create'])->name('create');

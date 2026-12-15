@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class BlogRequest extends FormRequest
 {
@@ -23,10 +24,12 @@ class BlogRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'max:255'],
-            'description' =>['max:255'],
-            'category' => ['nullable','exists:categories,id'],
-            'body' => ['required']
+            'title' =>['required', 'max:255'],
+            'description'=>['nullable','max:255'],
+            'category'=>['nullable','exists:categories,id'],
+            'body' =>['required'],
+            'user_id' => [ 'required',Rule::exists('users', 'id')->whereNull('deleted_at')
+]
         ];
     }
 }

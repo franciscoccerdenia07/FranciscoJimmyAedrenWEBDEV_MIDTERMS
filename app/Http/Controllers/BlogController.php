@@ -72,7 +72,7 @@ class BlogController extends Controller{
             ]);
         }
         Log::info('=====Done creating blog=====');
-        return redirect()->route('cdl.blogs.index');
+        return redirect()->route('cdl.blogs.index')->with('success', 'Blog published successfully!');;
         
         }
     
@@ -101,11 +101,11 @@ class BlogController extends Controller{
             $blog->tags()->sync($request->input('tags'  , [])); 
 
             Log::info("====EDITED/UPDATED BLOG====");
-            return redirect()->route('cdl.blogs.index');
+            return redirect()->route('cdl.blogs.index')->with('success', 'Blog updated successfully!');;
         }
 
         public function details(Blog $blog) {
-            $blog -> load(['comment', 'tags', 'user', 'category']);
+            $blog -> load(['comment'=>function ($query) {$query->latest();}, 'tags', 'user', 'category']); //its a requirement to order the comments by latest so...
             $users = User::get();
             return view('blogs.details', compact('blog', 'users'));
         }
@@ -121,7 +121,7 @@ class BlogController extends Controller{
                 'created_at' => date('Y-m-d H:i:s')
             ]);
             
-            return back();
+            return back()->with('success', 'Comment posted successfully!');
         }
 
 

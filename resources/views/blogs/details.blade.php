@@ -67,7 +67,7 @@
     <div class="mb-3">
             <label for="user_id" class="form-label">Author</label>
             <select id="user_id" name="user_id" class="form-select"> 
-                <option selected>Please choose user</option>
+                <option value="">Please choose user</option>
                 @foreach ($users as $user)
                 <option value="{{ $user->id }}">{{$user->first_name}} {{$user->last_name }}</option>
                 @endforeach

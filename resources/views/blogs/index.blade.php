@@ -63,7 +63,7 @@
                                 </a>
                             </h5>
                             <p class="card-text text-muted flex-grow-1">
-                                {{ Str::limit($blog->description, 120) }}
+                                {{ Str::limit($blog->description, 90) }}
                             </p>
                             <div class="small text-muted mb-3">
                                 By <strong>{{ $blog->user ? $blog->user->first_name . ' ' . $blog->user->last_name : 'Unknown Author' }}</strong>

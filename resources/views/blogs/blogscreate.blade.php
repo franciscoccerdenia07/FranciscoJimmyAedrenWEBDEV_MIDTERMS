@@ -8,7 +8,7 @@
         <div class="mb-3">
             <label for="user_id" class="form-label">Author</label>
             <select id="user_id" name="user_id" class="form-select"> 
-                <option selected>Please choose AUTHOR</option>
+                <option value="">Please choose AUTHOR</option>
                 @foreach ($users as $user)
                 <option value="{{ $user->id }}">{{$user->first_name}} {{$user->last_name }}</option>
                 @endforeach
@@ -29,11 +29,19 @@
 
         <div class="mb-3">
              <label for="title" class="form-label">Title</label>
-            <input type="text" id="title" name="title" class="form-control" placeholder="Write your title here...">
+           <input type="text"name="title" class="form-control @error('title') is-invalid @enderror"value="{{ old('title', $blog->title ?? '') }}">
+            @error('title')
+                <div class="text-danger">{{$message}}</div>
+            @enderror
         </div>
+
+        
         <div class="mb-3">
              <label for="description" class="form-label">Description  </label>
-            <input type="text" id="description" name="description" class="form-control"placeholder="Write description here...">
+            <input type="text" id="description" name="description" class="form-control @error('description') is-invalid @enderror"placeholder="Write description here...">
+             @error('description')
+                <div class="text-danger">{{$message }}</div>
+            @enderror
         </div>
 
 
@@ -53,7 +61,10 @@
 
         <div class="mb-3">
             <label for="body" class="form-label">Body</label>
-            <textarea id="body" name="body" class="form-control"></textarea>
+            <textarea id="body"name="body" class="form-control @error('description') is-invalid @enderror">{{ old('body') }}</textarea>
+            @error('body')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
         </div>
 
 
