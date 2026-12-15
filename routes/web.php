@@ -58,6 +58,7 @@ Route::prefix('CDLWebDevFINALS')->group(function () {
     Route::post('/blogs/comment/{blog}', [BlogController::class, 'comment'])->name('blogs.comment');
 
     Route::delete('/blogs/{id}', [BlogController::class, 'destroy'])->name('blogs.destroy');
+    Route::delete('/blogs/comment/{id}', [BlogController::class, 'deleteComment'])->name('blogs.deleteComment');
 
 });
 /*

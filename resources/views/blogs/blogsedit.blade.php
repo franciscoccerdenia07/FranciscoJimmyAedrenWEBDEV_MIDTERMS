@@ -56,7 +56,7 @@
         </div>
 
 
-        
+
         <div class="mt-3">
             <button type="submit" class="btn btn-dark">Save Changes</button>
             <a href="{{ route('cdl.blogs.index') }}" class="btn btn-secondary">Cancel</a>
@@ -72,9 +72,12 @@
             placeholder: 'Write blog body here...',
             height:200,
             toolbar:[
-                ['style', ['bold', 'italic', 'underline', 'strikethrough']],
-                ['misc', ['undo', 'redo']]
-            ]
+            ['style', ['bold', 'italic', 'strikethrough']],
+            ['para', ['ul', 'ol', 'blockquote']],
+            ['insert', ['link']],
+            ['misc', ['undo', 'redo']],
+            ['view', ['fullscreen']]
+]
         });
     });
 </script>

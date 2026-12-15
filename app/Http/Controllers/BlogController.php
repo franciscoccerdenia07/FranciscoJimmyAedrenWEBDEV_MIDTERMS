@@ -107,7 +107,10 @@ class BlogController extends Controller{
             $users = User::get();
             return view('blogs.details', compact('blog', 'users'));
         }
-
+        public function deleteComment($id){
+            DB::table('comments')->where('id', $id)->delete();
+            return back()->with('success', 'Comment deleted successfully.');
+    }
         public function comment(Request $request, Blog $blog){
             
             //$request->validate([
@@ -122,7 +125,7 @@ class BlogController extends Controller{
             ]);
             
 
-            return back();
+            return redirect()->route('cdl.blogs.index');
         }
 
 
