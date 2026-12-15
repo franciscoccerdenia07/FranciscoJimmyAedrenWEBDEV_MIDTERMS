@@ -25,8 +25,8 @@ class AddUserRequest extends FormRequest
     {
         return [
             
-                'first_name' => ['required'],
-                'last_name' => ['required', 'min:2'],
+                'first_name' => ['required', 'max:128'],
+                'last_name' => ['required', 'min:2', 'max:128'],
                 'email' => ['required', 'email', Rule::unique('users','email')] 
         ];
     }

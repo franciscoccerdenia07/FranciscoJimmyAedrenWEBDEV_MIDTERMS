@@ -113,12 +113,12 @@ class BlogController extends Controller{
             DB::table('comments')->where('id', $id)->delete();
             return back()->with('success', 'Comment deleted successfully.');
     }
-        public function comment(Request $request, Blog $blog){
+        public function comment(CommentRequest $request, Blog $blog){
 
            DB::table('comments')->insert([
                 'user_id' => $request->input('user_id'),
                 'blog_id' => $blog -> id,
-                'comment_details' => $request->input('comment'),
+                'comment' => $request->input('comment'),
                 'created_at' => date('Y-m-d H:i:s')
             ]);
             

@@ -50,7 +50,7 @@
             </form>
         </div>
         <p class="mb-0 mt-2">
-            {{$comment->comment_details}}
+            {{$comment->comment}}
         </p>
     @empty
         <p class="text-muted">No comments yet.</p>
